@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>START DOWNLOAD VIDEO FREE | Osama Shaban Pro</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;500;800&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'osama-pro-final-system';
+
+        window.isPremium = false;
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const userDoc = await getDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'data'));
+                if (userDoc.exists()) {
+                    window.isPremium = userDoc.data().isPremium || false;
+                }
+                updateUI();
+            } else {
+                await signInAnonymously(auth);
+            }
+        });
+
+        window.db = db;
+        window.auth = auth;
+        window.appId = appId;
+    </script>
+
+    <style>
+        :root { --primary: #00ffcc; --secondary: #0088ff; --accent: #ff0055; --bg-dark: #010103; --amazon-orange: #f39c12; }
+        body { background-color: var(--bg-dark); color: #fff; font-family: 'Cairo', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        .tech-font { font-family: 'Syncopate', sans-serif; text-transform: uppercase; }
+        
+        /* VFX Background */
+        #vfx-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.35; pointer-events: none; }
+        
+        /* Red Pulse Logo */
+        .logo-red { width: 55px; height: 55px; background: radial-gradient(circle, #ff0000, #4a0000); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* Massive Title */
+        .hero-title { font-size: clamp(2rem, 12vw, 9rem); font-weight: 900; line-height: 0.8; letter-spacing: -4px; text-align: center; background: linear-gradient(to bottom, #fff 40%, #444 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Glass Cards */
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border-radius: 2rem; transition: 0.4s ease; }
+        .glass-card:hover { border-color: var(--primary); transform: translateY(-8px); }
+
+        /* Neon Border Animation for Pro Plan */
+        .pro-card { position: relative; background: #050505; border-radius: 2.5rem; z-index: 1; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .pro-card::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(transparent, transparent, transparent, var(--primary), var(--secondary), var(--accent)); animation: rotate-glow 4s linear infinite; z-index: -1; }
+        @keyframes rotate-glow { 100% { transform: rotate(360deg); } }
+
+        .amazon-btn { background: var(--amazon-orange); color: white; font-weight: 900; border-radius: 12px; padding: 18px; width: 100%; transition: 0.3s; box-shadow: 0 10px 20px rgba(243, 156, 18, 0.3); }
+        .amazon-btn:hover { background: #e67e22; transform: scale(1.02); }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="vfx-canvas"></canvas>
+
+    <nav class="fixed top-0 w-full z-50 p-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-white/[0.03] backdrop-blur-3xl border border-white/5 rounded-[2.5rem] px-10 py-5 shadow-2xl">
+            <div class="flex items-center gap-5">
+                <div class="logo-red"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="4" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg></div>
+                <span class="tech-font font-black text-lg text-white">OSAMA <span class="text-primary">PRO</span></span>
+            </div>
+            <div id="premium-badge">
+                <span class="text-[9px] text-primary font-black uppercase tracking-widest bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20">Unlocked Portal</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col items-center justify-center px-6 pt-32 text-center">
+        <h1 class="hero-title tech-font uppercase">START DOWNLOAD<br>VIDEO FREE</h1>
+        <p class="text-[12px] tracking-[0.8em] uppercase opacity-40 mt-12 font-black ltr">Linked to Cloud Nodes • AI Upscaling • Instant Extraction</p>
+
+        <div class="w-full max-w-5xl glass-card p-5 mt-20 flex flex-col md:flex-row gap-5 shadow-[0_0_100px_rgba(0,0,0,0.8)]">
+            <div class="flex-1 flex items-center px-8 bg-black/30 rounded-[2.5rem]">
+                <svg class="w-7 h-7 text-primary opacity-40 mr-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                <input id="videoUrl" type="text" placeholder="انسخ رابط الفيديو هنا..." 
+                    class="bg-transparent w-full py-6 outline-none text-xl font-mono text-white placeholder:opacity-20 ltr">
+            </div>
+            <button onclick="fetchVideoData()" class="bg-gradient-to-r from-red-600 to-orange-500 px-16 py-8 rounded-[2.5rem] text-sm font-black text-white hover:scale-105 transition shadow-2xl uppercase">
+                Download Video
+            </button>
+        </div>
+
+        <div id="results" class="w-full max-w-6xl mt-24 hidden opacity-0 translate-y-10 transition-all duration-1000"></div>
+    </section>
+
+    <section class="py-48 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="tech-font text-center text-3xl mb-32 opacity-80 tracking-widest uppercase">Support The Network</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                
+                <div class="glass-card p-16 flex flex-col items-center opacity-40">
+                    <h3 class="text-xl font-black mb-8 uppercase">Free Mode</h3>
+                    <div class="text-5xl font-black mb-12">$0</div>
+                    <button class="w-full border border-white/10 py-5 rounded-2xl text-[10px] font-black uppercase opacity-30">Active</button>
+                </div>
+
+                <div class="pro-card p-1 scale-110 shadow-[0_0_150px_rgba(0,136,255,0.4)]">
+                    <div class="bg-[#050505] p-16 rounded-[2.4rem] flex flex-col items-center h-full">
+                        <span class="bg-secondary text-black px-4 py-1 text-[8px] font-black rounded mb-8 uppercase">Premium Support</span>
+                        <h3 class="text-2xl font-black mb-8 uppercase tracking-tighter text-secondary">Pro Supporter</h3>
+                        <div class="text-6xl font-black mb-12 text-white font-mono">$9.99</div>
+                        <ul class="text-[11px] space-y-5 mb-14 text-center uppercase font-black text-gray-400">
+                            <li>4K AI UPSCALING Ready</li>
+                            <li>Direct Casting to TV</li>
+                            <li>Ultra High Speed Ports</li>
+                        </ul>
+                        <button onclick="upgradeToPro()" class="amazon-btn">Upgrade Now</button>
+                    </div>
+                </div>
+
+                <div class="glass-card p-16 flex flex-col items-center border-t-4 border-primary">
+                    <h3 class="text-xl font-black mb-8 uppercase text-primary">Elite VIP</h3>
+                    <div class="text-5xl font-black mb-12">$19.99</div>
+                    <button onclick="upgradeToPro()" class="w-full bg-primary text-black py-5 rounded-2xl text-[10px] font-black uppercase shadow-xl hover:scale-105 transition">Join Elite</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-32 border-t border-white/5 px-10 text-center opacity-30">
+        <div class="logo-red mx-auto mb-10 scale-75"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="4" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg></div>
+        <p class="text-[11px] font-black uppercase tracking-[1.5em]">START DOWNLOAD VIDEO • OSAMA SYSTEM 2026</p>
+    </footer>
+
+    <div id="alert-box" class="fixed bottom-12 left-1/2 -translate-x-1/2 glass-card px-16 py-8 border-l-[12px] border-primary shadow-2xl hidden z-[5000]">
+        <p id="alert-msg" class="text-lg font-black uppercase tracking-widest text-white"></p>
+    </div>
+
+    <script>
+        // -------------------------------------------------------------------
+        // رابط الـ Backend الخاص بك على Render (استبدله برابطك الحقيقي)
+        const MY_API_URL = "https://osama-api.onrender.com"; 
+        // -------------------------------------------------------------------
+
+        async function fetchVideoData() {
+            const url = document.getElementById('videoUrl').value;
+            if(!url) { showAlert("يرجى وضع الرابط أولاً", true); return; }
+            showAlert("EXTRACTING METADATA...");
+
+            try {
+                const response = await fetch(`${MY_API_URL}/get_video_info?url=${encodeURIComponent(url)}`);
+                const data = await response.json();
+                if(data.error) throw new Error(data.error);
+
+                const res = document.getElementById('results');
+                let formatsHtml = '';
+                
+                data.formats.forEach(f => {
+                    const sizeMB = f.size ? (f.size / (1024 * 1024)).toFixed(1) : "Unknown";
+                    formatsHtml += `
+                        <div class="glass-card p-12 flex justify-between items-center group border-l-[12px] ltr" style="border-left-color: #00ffcc">
+                            <div class="text-left">
+                                <h5 class="text-3xl font-black italic text-white uppercase">${f.quality} (${f.ext})</h5>
+                                <p class="text-primary font-black uppercase mt-3">SIZE: ${sizeMB} MB</p>
+                                <div class="flex gap-4 mt-8">
+                                    <a href="${f.url}" target="_blank" class="bg-primary/20 text-primary px-6 py-2 rounded-full text-[10px] font-black border border-primary/20 hover:bg-primary hover:text-black transition">DOWNLOAD</a>
+                                    ${window.isPremium ? `<button onclick="showAlert('CASTING TO SMART TV...')" class="bg-secondary/20 text-secondary px-6 py-2 rounded-full text-[10px] font-black border border-secondary/20 hover:bg-secondary transition">CAST TO TV</button>` : ''}
+                                </div>
+                            </div>
+                            ${(!f.quality.includes('4K') && window.isPremium) ? `<button onclick="showAlert('AI UPSCALING TO 4K INITIATED...')" class="bg-white/5 px-6 py-3 rounded-2xl text-[10px] font-black hover:bg-white/10 transition">UPSCALE 4K</button>` : ''}
+                        </div>
+                    `;
+                });
+
+                res.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 text-right">
+                        <div class="glass-card p-10">
+                            <img src="${data.thumbnail}" class="rounded-[2rem] mb-6 shadow-2xl opacity-90 border border-white/10">
+                            <h4 class="text-lg font-black text-white uppercase leading-tight">${data.title}</h4>
+                        </div>
+                        <div class="lg:col-span-3 grid grid-cols-1 gap-8">
+                            ${formatsHtml}
+                        </div>
+                    </div>
+                `;
+                res.classList.remove('hidden');
+                setTimeout(() => res.classList.remove('opacity-0', 'translate-y-10'), 50);
+                window.scrollTo({ top: res.offsetTop - 150, behavior: 'smooth' });
+
+            } catch (err) { showAlert("Server Connection Error - Check API Link", true); }
+        }
+
+        async function upgradeToPro() {
+            showAlert("PROCESSING UPGRADE...");
+            const user = window.auth.currentUser;
+            if(user) {
+                await setDoc(doc(window.db, 'artifacts', window.appId, 'users', user.uid, 'profile', 'data'), { isPremium: true });
+                showAlert("PRO ACCESS ACTIVATED! RELOADING...");
+                setTimeout(() => location.reload(), 2000);
+            }
+        }
+
+        function updateUI() {
+            if(window.isPremium) {
+                document.getElementById('premium-badge').innerHTML = `<span class="text-[9px] text-yellow-400 font-black uppercase tracking-widest bg-yellow-400/10 px-4 py-1.5 rounded-full border border-yellow-400/20 animate-pulse">Pro Member</span>`;
+            }
+        }
+
+        function showAlert(msg, isErr) {
+            const box = document.getElementById('alert-box');
+            document.getElementById('alert-msg').innerText = msg;
+            box.style.borderLeftColor = isErr ? '#ff3131' : '#00ffcc';
+            box.style.display = 'block';
+            setTimeout(() => box.style.display = 'none', 5000);
+        }
+
+        // VFX Particles
+        const canvas = document.getElementById('vfx-canvas');
+        const ctx = canvas.getContext('2d');
+        function drawVFX() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            ctx.fillStyle = '#00ffcc';
+            for(let i=0; i<120; i++) ctx.fillRect(Math.random()*canvas.width, Math.random()*canvas.height, 2, 2);
+            requestAnimationFrame(drawVFX);
+        }
+        drawVFX();
+    </script>
+</body>
+</html>
